@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>animasi by claude</title>
-<meta name="claude:search" content="Tutorial berbahasa Indonesia untuk membuat video animasi dengan Claude Code memakai repo open-source lemo-opuscar. Berisi 7 langkah dari install sampai render MP4, 18 prompt siap salin untuk berbagai style (papercut, pixel, 3D, neon), dan daftar masalah umum. Tampilan bergaya zine di atas kertas bertitik, dengan maskot guru berseragam khaki. Juga dikenal sebagai panduan video animasi berbasis kode.">
+<title>Video Animasi Pembelajaran | @rskhrmwn</title>
+<meta name="claude:search" content="Tutorial berbahasa Indonesia untuk guru SD yang ingin membuat video pembelajaran animasi dengan Claude Code memakai repo open-source lemo-opuscar. Berisi 7 langkah dari install sampai render MP4, 18 prompt siap salin dengan contoh topik pelajaran SD (papercut, pixel, 3D, papan tulis), dan daftar masalah umum. Tampilan bergaya zine di atas kertas bertitik, dengan maskot guru berseragam khaki. Juga dikenal sebagai panduan video animasi berbasis kode.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,18 +10,18 @@
 :root{
   --paper:#F3F1ED; --card:#FFFEFD; --ink:#111111; --text:#1D1C1A; --muted:#6B665F; --line:#DDD8D0;
   --edge:#111111; --dot:rgba(17,17,17,.14); --halftone:rgba(17,17,17,.85);
-  --brand:#1F5BFF; --brand-2:#22B8F0; --on-brand:#FFFFFF; --key:#FCD848; --key-ink:#111111;
+  --brand:#9A5B13; --brand-2:#C98A2E; --on-brand:#FFFFFF; --key:#F0C46A; --key-ink:#111111;
   --code-bg:#16171C; --code-fg:#F2F0EC; --code-mute:#8F8B84; --ok:#1F7A55; --warn:#B8620C;
   --f-head:'Space Grotesk','Inter',system-ui,sans-serif; --f-em:'Instrument Serif',Georgia,serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#121212; --card:#1B1B1A; --ink:#F2F0EC; --text:#E9E6E0; --muted:#A39E97; --line:#2E2D2B;
   --edge:#EDE9E1; --dot:rgba(255,255,255,.07); --halftone:rgba(255,255,255,.22);
-  --brand:#5C8DFF; --brand-2:#4FD0FF; --code-bg:#0B0B0C; --ok:#5ED19B; --warn:#F2A93B; color-scheme:dark}}
+  --brand:#E8B563; --brand-2:#F5D08F; --code-bg:#0B0B0C; --ok:#5ED19B; --warn:#F2A93B; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#121212; --card:#1B1B1A; --ink:#F2F0EC; --text:#E9E6E0; --muted:#A39E97; --line:#2E2D2B;
   --edge:#EDE9E1; --dot:rgba(255,255,255,.07); --halftone:rgba(255,255,255,.22);
-  --brand:#5C8DFF; --brand-2:#4FD0FF; --code-bg:#0B0B0C; --ok:#5ED19B; --warn:#F2A93B; color-scheme:dark}
+  --brand:#E8B563; --brand-2:#F5D08F; --code-bg:#0B0B0C; --ok:#5ED19B; --warn:#F2A93B; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--text);font:16px/1.6 var(--f-head);
@@ -99,7 +99,7 @@ section{padding-top:56px}
 .copy:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .copy.done{background:#3BD17F}
 .prompt{background:var(--code-bg);color:var(--code-fg);border:2.5px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 .86rem/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.prompt mark{background:rgba(252,216,72,.18);color:#FCD848;border-radius:4px;padding:0 3px}
+.prompt mark{background:rgba(240,196,106,.18);color:#F0C46A;border-radius:4px;padding:0 3px}
 
 /* builder */
 .builder{padding:20px}
@@ -169,12 +169,13 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
 
   <header class="hero">
     <div>
-      <span class="tag">Resource gratis</span>
-      <h1>Tutorial lengkap bikin video <em>animasi</em> pakai Claude Code</h1>
-      <p class="lead">Ini tutorial yang kujanjikan di video. Tujuh langkah dari install sampai render, plus 18 prompt siap salin untuk style papercut, pixel, 3D, neon, dan lainnya. Semuanya memakai repo open-source <b>lemo-opuscar</b>: 99 style animasi yang dibuat sepenuhnya dengan kode, tanpa video model.</p>
+      <span class="tag">Untuk guru SD</span>
+      <h1>Tutorial lengkap bikin video <em>animasi</em> pembelajaran pakai Claude Code</h1>
+      <p class="lead">Tutorial ini saya siapkan untuk rekan guru yang ingin membuat video pembelajaran animasi untuk kelasnya. Guru yang menjalankan Claude Code, sedangkan siswa ikut berkarya dengan menentukan topik, merekam suara, dan menilai hasilnya. Tujuh langkah dari install sampai render, plus 18 prompt siap salin dengan contoh topik pelajaran SD, untuk style papercut, pixel, 3D, papan tulis, dan lainnya. Semuanya memakai repo open-source <b>lemo-opuscar</b>: 99 style animasi yang dibuat sepenuhnya dengan kode, tanpa video model.</p>
+      <p style="margin:14px 0 0;font:500 .85rem var(--f-mono);color:var(--muted)">Oleh Riski Hermawan · @rskhrmwn · Guru kelas 6 SDN Sapuro 05, Pekalongan</p>
       <div class="facts">
         <div class="fact"><b>99</b>style animasi</div>
-        <div class="fact"><b>19.192</b>bintang GitHub, dicek 21 Nov 2026</div>
+        <div class="fact"><b>7</b>langkah dari install sampai render</div>
         <div class="fact"><b>30–60 menit</b>per film, kata README</div>
       </div>
     </div>
@@ -182,57 +183,57 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
   </header>
 
   <section id="sebelum">
-    <div class="sechead"><span class="eyebrow">Persiapan</span><h2>Sebelum mulai</h2><p>Enam hal yang menentukan apakah filmmu jadi mulus atau mandek di tengah jalan.</p></div>
+    <div class="sechead"><span class="eyebrow">Persiapan</span><h2>Sebelum mulai</h2><p>Enam hal yang menentukan apakah film kita jadi mulus atau mandek di tengah jalan.</p></div>
     <div class="grid2">
       <div class="obj stack need"><h3>Claude Code <span class="pill">wajib</span></h3><p>Repo ini dibuat untuk Claude. Model Fable, Opus, dan Sonnet bisa dipakai. Ketik <code>/effort high</code> sebelum mulai, karena model lain bisa gagal meniru style-nya.</p></div>
       <div class="obj stack need"><h3>Node, ffmpeg, Python <span class="pill">cek dulu</span></h3><p>Butuh Node 20+, ffmpeg 7+, dan Python 3.11+ (atau uv). Sisanya diinstal Claude sendiri. Ubuntu 24.04 membawa ffmpeg 6.1 yang terlalu lama, pakai build static.</p></div>
-      <div class="obj stack need"><h3>Waktu dan token <span class="pill">siap-siap</span></h3><p>Satu film biasanya 30–60 menit dan memakai banyak token. Mulai dari film pendek, 30–45 detik, sebelum mencoba yang panjang.</p></div>
-      <div class="obj stack need"><h3>Rasio video <span class="pill">penting</span></h3><p>Bawaannya 1920×1080 (horizontal). Untuk Reels, TikTok, dan Shorts, tulis <b>vertikal 1080×1920</b> di prompt. Builder di bawah sudah mengisinya.</p></div>
+      <div class="obj stack need"><h3>Waktu dan token <span class="pill">siap-siap</span></h3><p>Satu film biasanya 30–60 menit dan memakai banyak token. Mulai dari film pendek, 30–45 detik, sebelum mencoba yang panjang. Claude Code memerlukan akun Claude yang memenuhi syarat dan pemakaiannya dibatasi kuota atau biaya, jadi cek syarat dan harga terbaru di situs resmi Anthropic sebelum mulai.</p></div>
+      <div class="obj stack need"><h3>Rasio video <span class="pill">penting</span></h3><p>Bawaannya 1920×1080 (horizontal), pas untuk diputar di proyektor kelas. Untuk dibagikan ke grup WhatsApp atau diunggah ke Reels, TikTok, dan Shorts, tulis <b>vertikal 1080×1920</b> di prompt. Builder di bawah sudah mengisinya.</p></div>
       <div class="obj stack need"><h3>Tiga style bertanda ✦ <span class="pill">lewati</span></h3><p>Manga Panels, Text Flash Cuts, dan Comic History Cartoon butuh image generator (misalnya Codex CLI). Tanpa itu tidak bisa mulai. Prompt di halaman ini tidak memakainya.</p></div>
       <div class="obj stack need"><h3>Windows <span class="pill">tips</span></h3><p>Skill menjalankan skrip <code>sh</code>. Kalau muncul error <code>sh not found</code>, jalankan Claude Code dari Git Bash atau WSL.</p></div>
     </div>
   </section>
 
   <section id="langkah">
-    <div class="sechead"><span class="eyebrow">Tutorial</span><h2>7 langkah dari kosong sampai <em>mp4</em></h2><p>Urutannya sama dengan yang ada di video. Langkah 4 dan 5 adalah dua titik di mana kamu menyetujui hasilnya sebelum Claude lanjut.</p></div>
+    <div class="sechead"><span class="eyebrow">Tutorial</span><h2>7 langkah dari kosong sampai <em>mp4</em></h2><p>Ikuti urutannya dari atas ke bawah. Langkah 4 dan 5 adalah dua titik di mana kita menyetujui hasilnya sebelum Claude lanjut.</p></div>
     <ol class="steps">
 
       <li class="step"><div class="num" aria-hidden="true">1</div>
         <div class="obj stack stepbody"><h3>Install plugin-nya</h3>
-          <p>Di terminal biasa (bukan di dalam sesi Claude Code), jalankan dua perintah ini. Setelah itu masuk ke folder kosong tempat filmmu akan disimpan dan jalankan <code>claude</code>. Kalau Claude Code sedang terbuka, restart dulu.</p>
+          <p>Di terminal biasa (bukan di dalam sesi Claude Code), jalankan dua perintah ini. Setelah itu masuk ke folder kosong tempat film kita akan disimpan dan jalankan <code>claude</code>. Kalau Claude Code sedang terbuka, restart dulu.</p>
           <div class="mini">Dua perintah</div>
           <div class="codewrap"><div class="code" id="c1"><span class="l">claude plugin marketplace add lemomo-ai/lemo-opuscar</span><span class="l">claude plugin install lemo-opuscar@lemolab</span></div><button class="copy" data-target="c1" type="button">Salin</button></div>
-          <p class="why" style="margin-top:12px">Saat dipakai pertama kali, skill mengunduh panduan, alat, dan prompt style ke <code>~/lemo-opuscar</code>. Folder itu dipakai bersama semua filmmu, sedangkan proyek tiap film masuk ke folder tempat kamu memulai.</p>
+          <p class="why" style="margin-top:12px">Saat dipakai pertama kali, skill mengunduh panduan, alat, dan prompt style ke <code>~/lemo-opuscar</code>. Folder itu dipakai bersama semua film kita, sedangkan proyek tiap film masuk ke folder tempat kita memulai.</p>
           <div class="tip"><b>Alternatif</b>Tidak mau pakai plugin? <code>git clone https://github.com/lemomo-ai/lemo-opuscar.git</code>, masuk ke foldernya, lalu jalankan <code>claude</code>. Film masuk ke <code>films/&lt;nama&gt;/</code>.</div>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">2</div>
         <div class="obj stack stepbody"><h3>Tulis satu kalimat: style dan topik</h3>
-          <p>Cukup sebut nama style (bahasa Inggris, Mandarin, atau nama foldernya) dan topikmu. Tambahkan durasi dan narator kalau perlu. Bingung memilih? Ketik <code>/lemo-opuscar:lemo-opuscar</code> saja, nanti Claude menanyakan bahasa dan menawarkan pilihan.</p>
+          <p>Cukup sebut nama style (bahasa Inggris, Mandarin, atau nama foldernya) dan topiknya. Tambahkan durasi dan narator kalau perlu. Bingung memilih? Ketik <code>/lemo-opuscar:lemo-opuscar</code> saja, nanti Claude menanyakan bahasa dan menawarkan pilihan.</p>
           <div class="mini">Contoh</div>
-          <div class="codewrap"><div class="code" id="c2"><span class="l">Buat film 40 detik gaya Neon Tubes tentang kedai kopi keluargaku.</span><span class="l">Narator pria Indonesia yang tenang, dengan subtitle.</span></div><button class="copy" data-target="c2" type="button">Salin</button></div>
+          <div class="codewrap"><div class="code" id="c2"><span class="l">Buat film 40 detik gaya Whiteboard Explainer tentang sistem pernapasan manusia untuk siswa SD kelas 6.</span><span class="l">Narator pria Indonesia yang tenang, dengan subtitle.</span><span class="l">Pasang watermark teks polos @rskhrmwn kecil di sudut video.</span></div><button class="copy" data-target="c2" type="button">Salin</button></div>
           <div class="tip"><b>Mau yang lebih rapi?</b>Pakai builder dan prompt siap salin di bagian <a href="#prompt">Prompt</a>. Tinggal ganti bagian dalam kurung siku.</div>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">3</div>
         <div class="obj stack stepbody"><h3>Minta rasio vertikal</h3>
-          <p>Sebut ukurannya di kalimat yang sama, atau tambahkan sebagai pesan susulan. Kalau lupa, filmmu jadi 1920×1080 dan harus dibuat ulang.</p>
+          <p>Sebut ukurannya di kalimat yang sama, atau tambahkan sebagai pesan susulan. Kalau lupa, film kita jadi 1920×1080 dan harus dibuat ulang.</p>
           <div class="codewrap"><div class="code" id="c3"><span class="l">Buat vertikal 1080×1920 untuk Reels.</span></div><button class="copy" data-target="c3" type="button">Salin</button></div>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">4</div>
         <div class="obj stack stepbody"><h3>Jawab pertanyaan, lalu setujui naskah dan storyboard</h3>
-          <p>Claude bertanya sekali di awal: hal tentang topik yang tidak bisa dia putuskan sendiri, apakah kamu punya suara, musik, foto, atau logo sendiri, bahasa film, dan apakah kamu mau melihat storyboard dulu. Jawab <b>ya</b> untuk storyboard. Dia akan berhenti sekali untuk menunjukkan beberapa shot kunci dalam style aslinya, dan baru lanjut setelah kamu setuju.</p>
-          <div class="mini">Jawaban singkat yang bisa kamu tempel</div>
-          <div class="codewrap"><div class="code" id="c4"><span class="l">Bahasa Indonesia. Aku belum punya suara atau musik sendiri, buatkan saja.</span><span class="l">Ya, tunjukkan storyboard dulu dan tunggu persetujuanku.</span></div><button class="copy" data-target="c4" type="button">Salin</button></div>
+          <p>Claude bertanya sekali di awal: hal tentang topik yang tidak bisa dia putuskan sendiri, apakah kita punya suara, musik, foto, atau logo sendiri, bahasa film, dan apakah kita mau melihat storyboard dulu. Jawab <b>ya</b> untuk storyboard. Dia akan berhenti sekali untuk menunjukkan beberapa shot kunci dalam style aslinya, dan baru lanjut setelah kita setuju.</p>
+          <div class="mini">Jawaban singkat yang bisa kita tempel</div>
+          <div class="codewrap"><div class="code" id="c4"><span class="l">Bahasa Indonesia. Saya belum punya suara atau musik sendiri, buatkan saja.</span><span class="l">Ya, tunjukkan storyboard dulu dan tunggu persetujuan saya.</span></div><button class="copy" data-target="c4" type="button">Salin</button></div>
           <p class="why" style="margin-top:12px">Di tahap ini dia juga menulis <code>TREATMENT.md</code>, yaitu rencana ceritanya. Baca sekilas. Mengubah alur di sini jauh lebih murah daripada setelah render.</p>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">5</div>
         <div class="obj stack stepbody"><h3>Dengarkan suaranya dan setujui</h3>
-          <p>Claude membuat narasi dengan text-to-speech, memeriksanya lewat speech-to-text, lalu membuat dan menyetel musik serta mix-nya. Supaya kamu bisa mendengarkan sebelum render, minta dia berhenti di titik ini.</p>
-          <div class="codewrap"><div class="code" id="c5"><span class="l">Setelah suaranya jadi, berhenti dan beri tahu lokasi file audionya.</span><span class="l">Jangan render sebelum aku bilang oke.</span></div><button class="copy" data-target="c5" type="button">Salin</button></div>
-          <div class="tip"><b>Catatan</b>Berhenti untuk mendengarkan suara adalah permintaanmu sendiri, bukan tombol bawaan repo. Yang bawaan hanya persetujuan storyboard di langkah 4. Mau suara sendiri atau musik pilihanmu? Sebut di jawaban langkah 4.</div>
+          <p>Claude membuat narasi dengan text-to-speech, memeriksanya lewat speech-to-text, lalu membuat dan menyetel musik serta mix-nya. Supaya kita bisa mendengarkan sebelum render, minta dia berhenti di titik ini.</p>
+          <div class="codewrap"><div class="code" id="c5"><span class="l">Setelah suaranya jadi, berhenti dan beri tahu lokasi file audionya.</span><span class="l">Jangan render sebelum saya bilang oke.</span></div><button class="copy" data-target="c5" type="button">Salin</button></div>
+          <div class="tip"><b>Catatan</b>Berhenti untuk mendengarkan suara adalah permintaan kita sendiri, bukan tombol bawaan repo. Yang bawaan hanya persetujuan storyboard di langkah 4. Mau suara sendiri atau musik pilihan kita? Sebut di jawaban langkah 4.</div>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">6</div>
@@ -244,12 +245,12 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
             <div class="fact"><b class="mono" style="font-size:.95rem">nama.srt</b>subtitle, kalau ada narasi</div>
             <div class="fact"><b class="mono" style="font-size:.95rem">CREDITS</b>lisensi semua materi pihak ketiga</div>
           </div>
-          <p class="why" style="margin-top:12px">Ada juga <code>TREATMENT.md</code> dan source code lengkap dengan <code>build.sh</code>. Film yang kamu buat milikmu, boleh untuk komersial, dan tidak wajib memberi kredit. Materi pihak ketiga di dalamnya (musik, font, sampel) tetap punya lisensi sendiri, jadi baca <code>CREDITS</code>.</p>
+          <p class="why" style="margin-top:12px">Ada juga <code>TREATMENT.md</code> dan source code lengkap dengan <code>build.sh</code>. Film yang kita buat menjadi milik kita, boleh untuk komersial, dan tidak wajib memberi kredit. Materi pihak ketiga di dalamnya (musik, font, sampel) tetap punya lisensi sendiri, jadi baca <code>CREDITS</code>.</p>
         </div></li>
 
       <li class="step"><div class="num" aria-hidden="true">7</div>
         <div class="obj stack stepbody"><h3>Perbaiki frame yang kurang</h3>
-          <p>Putar filmnya, catat detik yang mengganggu, lalu minta perbaikan di titik itu saja. Claude melakukan satu putaran perbaikan per permintaan dan hanya mengubah yang kamu sebut. Bagian lain tidak disentuh.</p>
+          <p>Putar filmnya, catat detik yang mengganggu, lalu minta perbaikan di titik itu saja. Claude melakukan satu putaran perbaikan per permintaan dan hanya mengubah yang kita sebut. Bagian lain tidak disentuh.</p>
           <div class="codewrap"><div class="code" id="c7"><span class="l">Di detik [12], [teksnya terlalu kecil dan kepotong di kanan].</span><span class="l">Perbaiki hanya bagian itu, jangan ubah yang lain. Render still di detik 12 dulu, lalu render ulang filmnya.</span></div><button class="copy" data-target="c7" type="button">Salin</button></div>
           <div class="tip"><b>Hemat waktu</b>Minta still dulu (satu gambar di detik tertentu). Merender satu frame jauh lebih cepat daripada merender ulang seluruh film.</div>
         </div></li>
@@ -258,15 +259,16 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
   </section>
 
   <section id="prompt">
-    <div class="sechead"><span class="eyebrow">Prompt siap salin</span><h2>18 style, <em>satu</em> pola prompt</h2><p>Isi dua kolom di bawah sekali, semua prompt ikut berubah. Bagian yang masih berwarna kuning dan berkurung siku adalah contoh topik: ganti dengan topikmu. Lalu tekan Salin dan tempel ke Claude Code.</p></div>
+    <div class="sechead"><span class="eyebrow">Prompt siap salin</span><h2>18 style, <em>satu</em> pola prompt</h2><p>Isi dua kolom di bawah sekali, semua prompt ikut berubah. Bagian yang masih berwarna kuning dan berkurung siku adalah contoh topik: ganti dengan topik kita. Lalu tekan Salin dan tempel ke Claude Code.</p></div>
 
     <div class="obj stack builder">
       <span class="eyebrow">Builder prompt</span>
       <div class="fields">
-        <div class="field full"><label for="topic">Topikmu</label><input id="topic" type="text" placeholder="misalnya: kedai kopi keluargaku" autocomplete="off"><span class="hint">Kosongkan untuk memakai contoh topik di tiap style.</span></div>
+        <div class="field full"><label for="topic">Topik pelajaran</label><input id="topic" type="text" placeholder="misalnya: sistem pernapasan manusia" autocomplete="off"><span class="hint">Kosongkan untuk memakai contoh topik di tiap style.</span></div>
         <div class="field"><label for="dur">Durasi (detik)</label><input id="dur" type="number" min="10" max="120" step="5" value="40"></div>
-        <div class="field"><label for="ratio">Rasio</label><select id="ratio"><option value="vertikal 1080×1920 (Reels, TikTok, Shorts)">Vertikal 1080×1920</option><option value="horizontal 1920×1080 (YouTube)">Horizontal 1920×1080</option></select></div>
-        <div class="field full"><label for="nar">Narator</label><select id="nar"><option value="pria Indonesia yang tenang">Pria Indonesia, tenang</option><option value="wanita Indonesia yang energik">Wanita Indonesia, energik</option><option value="suaraku sendiri (aku kirim rekamannya)">Suaraku sendiri</option><option value="none">Tanpa narasi, hanya musik</option></select></div>
+        <div class="field"><label for="ratio">Rasio</label><select id="ratio"><option value="vertikal 1080×1920 (status WhatsApp, Reels, TikTok, Shorts)">Vertikal 1080×1920</option><option value="horizontal 1920×1080 (proyektor kelas, YouTube)">Horizontal 1920×1080</option></select></div>
+        <div class="field full"><label for="nar">Narator</label><select id="nar"><option value="pria Indonesia yang tenang">Pria Indonesia, tenang</option><option value="wanita Indonesia yang energik">Wanita Indonesia, energik</option><option value="anak laki-laki Indonesia usia sekitar 12 tahun yang ceria">Anak kelas 6, laki-laki</option><option value="anak perempuan Indonesia usia sekitar 12 tahun yang ceria">Anak kelas 6, perempuan</option><option value="suara saya sendiri (saya kirim rekamannya)">Suara saya sendiri</option><option value="none">Tanpa narasi, hanya musik</option></select></div>
+        <div class="field full"><label for="wm">Watermark</label><input id="wm" type="text" value="@rskhrmwn" autocomplete="off"><span class="hint">Tulisan kecil di sudut video. Rekan guru bisa mengganti dengan nama atau akun sendiri, atau mengosongkannya.</span></div>
       </div>
     </div>
 
@@ -281,19 +283,21 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
 
   <section id="masalah">
     <div class="sechead"><span class="eyebrow">Troubleshooting</span><h2>Masalah umum</h2></div>
-    <details><summary>Hasilnya tidak mirip style yang kupilih</summary><div class="a"><p>Cek tiga hal: nama style persis seperti di daftar atau foldernya, kamu memakai model Claude, dan <code>/effort high</code> sudah aktif. Model lain sering tidak bisa meniru style-nya dengan baik.</p></div></details>
+    <details><summary>Hasilnya tidak mirip style yang saya pilih</summary><div class="a"><p>Cek tiga hal: nama style persis seperti di daftar atau foldernya, kita memakai model Claude, dan <code>/effort high</code> sudah aktif. Model lain sering tidak bisa meniru style-nya dengan baik.</p></div></details>
     <details><summary>Muncul error soal ffmpeg, Node, atau Python</summary><div class="a"><p>Claude akan melaporkan alat sistem yang kurang, tapi tidak menginstalnya sendiri. Pasang dulu: Node 20+, ffmpeg 7+, Python 3.11+. Di Ubuntu 24.04, ffmpeg bawaannya 6.1, jadi pakai build static.</p></div></details>
+    <details><summary>Tips memakai di kelas bersama siswa</summary><div class="a"><p>Layanan Claude hanya untuk pengguna berusia 18 tahun ke atas, jadi gurulah yang membuka terminal dan menjalankan Claude Code. Siswa tidak membuat akun dan tidak mengetik sendiri ke Claude. Peran siswa: mengusulkan topik, menulis atau merekam narasi, dan menilai storyboard sebelum guru menyetujuinya.</p><p>Mulai dari film 30–45 detik dengan satu materi saja, dan cocokkan isi film dengan buku pelajaran sebelum ditayangkan. Jangan menulis nama lengkap, foto, atau data pribadi siswa di dalam prompt. Kalau suara atau wajah siswa dipakai di video, minta izin orang tua lebih dulu.</p></div></details>
     <details><summary>Kok lama sekali?</summary><div class="a"><p>Normal. README menyebut 30–60 menit per film dan pemakaian token yang besar, karena Claude menyusun cerita, menggambar, merekam suara, menyetel musik, merender, lalu memeriksa hasilnya. Mulai dari 30 detik.</p></div></details>
     <details><summary>Cara update atau uninstall</summary><div class="a"><p>Update, lalu restart Claude Code:</p>
       <div class="codewrap"><div class="code" id="u1"><span class="l">claude plugin marketplace update lemolab &amp;&amp; claude plugin update lemo-opuscar@lemolab</span></div><button class="copy" data-target="u1" type="button">Salin</button></div>
       <p>Uninstall, lalu hapus folder <code>~/lemo-opuscar</code>:</p>
       <div class="codewrap"><div class="code" id="u2"><span class="l">claude plugin uninstall lemo-opuscar@lemolab</span></div><button class="copy" data-target="u2" type="button">Salin</button></div></div></details>
-    <details><summary>Boleh dipakai untuk konten komersial?</summary><div class="a"><p>Film yang kamu buat dengan library ini milikmu, termasuk untuk komersial, tanpa wajib kredit. Dua pengecualian: materi pihak ketiga di dalam film tetap memakai lisensinya sendiri (lihat <code>CREDITS</code>), dan karakter Clawd milik Anthropic sehingga tidak boleh dipakai ulang tanpa izin.</p><p>Kalau kamu memakai cuplikan film demo dari repo-nya (bukan film buatanmu sendiri), lisensinya CC BY 4.0 dan kamu perlu mencantumkan kredit ke Lemomo (LemoLab).</p></div></details>
+    <details><summary>Boleh dipakai untuk konten komersial?</summary><div class="a"><p>Film yang kita buat dengan library ini menjadi milik kita, termasuk untuk komersial, tanpa wajib kredit. Dua pengecualian: materi pihak ketiga di dalam film tetap memakai lisensinya sendiri (lihat <code>CREDITS</code>), dan karakter Clawd milik Anthropic sehingga tidak boleh dipakai ulang tanpa izin. Narasi pada beberapa film demo juga tidak ikut dilisensikan, jadi jangan memakai ulang film demo secara utuh tanpa memeriksa lisensinya.</p><p>Kalau kita memakai cuplikan film demo dari repo-nya (bukan film buatan kita sendiri), lisensinya CC BY 4.0 dan kita perlu mencantumkan kredit ke Lemomo (LemoLab).</p></div></details>
   </section>
 
   <footer>
     <p><b>Sumber:</b> repo <a href="https://github.com/lemomo-ai/lemo-opuscar" rel="noopener">github.com/lemomo-ai/lemo-opuscar</a> oleh Lemomo (LemoLab), galeri style di <a href="https://lemomo-ai.github.io/lemo-opuscar/" rel="noopener">lemomo-ai.github.io/lemo-opuscar</a>.</p>
-    <p>Panduan ini tidak resmi dan tidak berafiliasi dengan Lemomo atau Anthropic. Isinya disusun dari README repo per 21 November 2026. Prompt dibuat mengikuti cara pakai di README dan belum kucoba satu per satu untuk 18 style, jadi hasil tiap style bisa berbeda dari yang kamu bayangkan. Dibuat oleh Riski Hermawan (@rskhrmwn).</p>
+    <p><b>Kredit dan lisensi:</b> “Lemo-Opuscar by Lemomo (LemoLab)”, <a href="https://github.com/lemomo-ai/lemo-opuscar" rel="noopener">github.com/lemomo-ai/lemo-opuscar</a>. Dokumen dan prompt style di repo berlisensi <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a>; film dan gambar demonya <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Halaman ini mengadaptasi dan menerjemahkan isi dokumen tersebut ke bahasa Indonesia, dengan perubahan dan contoh topik dari saya, dan dibagikan gratis untuk tujuan nonkomersial. Mohon tidak menjualnya.</p>
+    <p>Panduan ini tidak resmi dan tidak berafiliasi dengan Lemomo atau Anthropic. Isinya disusun dari README repo per 21 November 2026. Prompt dibuat mengikuti cara pakai di README dan belum saya coba satu per satu untuk 18 style, jadi hasil tiap style bisa berbeda dari yang kita bayangkan. <span id="tried-note"></span>Sebelum ditayangkan ke siswa, periksa dulu kebenaran materi di dalam video. Dibuat oleh Riski Hermawan (@rskhrmwn), guru kelas 6 SD Negeri Sapuro 05, Kota Pekalongan.</p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">Tersalin</div>
@@ -303,83 +307,84 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
   var STYLES = [
     {slug:"papercut-red",name:"Red Paper-cut",cat:"Seni & cetak",video:true,
       d:"Semua gambar terlihat seperti kertas merah yang digunting dan ditempel berlapis. Lubang hasil guntingan jadi tempat cahaya masuk. Demo repo: monster Nian turun ke desa saat malam tahun baru, lalu gunting kertas raksasa seorang gadis menerangi desa dan menakutinya pergi.",
-      uses:"Perayaan, cerita rakyat, ucapan hari besar",topic:"legenda lokal dari kampungku",
+      uses:"Cerita rakyat, hari besar nasional, kearifan lokal",topic:"kearifan lokal Pekalongan: budaya dan tradisi Batik Jlamprang",
       hint:"Tokohnya boneka kertas bersendi yang bergerak patah-patah, dan sorot cahaya dari balik kertas dipakai hanya di momen terpenting."},
     {slug:"pixel-rpg",name:"16-bit Pixel RPG",cat:"Game",video:true,
       d:"Film yang terlihat dan terasa seperti game RPG konsol tahun 90-an: kotak dialog yang mengetik, menu, layar save, musik chiptune.",
-      uses:"Trailer game, rangkuman perjalanan, nostalgia",topic:"perjalananku dari awal karier sampai jadi bos terakhir",
+      uses:"Rangkuman bab, kuis, penguatan materi",topic:"Jejak Sang Pahlawan: perjuangan 10 pahlawan nasional diceritakan seperti petualangan game RPG",
       hint:"Ceritakan lewat sistem game: kotak dialog dengan potret, menu, bar status, dan layar save yang memutar ulang perjalanannya."},
     {slug:"brick-toy",name:"Brick Toy",cat:"3D & miniatur",video:true,
       d:"Dunia dari balok plastik di atas meja sungguhan, difoto seperti stop-motion dengan lensa makro. Daya tariknya ada di kontras dunia mainan dan ruangan nyata.",
-      uses:"Anak dan mainan, proses membangun produk, luar angkasa",topic:"cara aku merakit prototipe produk pertamaku",
+      uses:"Langkah kerja, proyek sains sederhana, cerita anak",topic:"musyawarah di lingkungan masyarakat: warga memilih ketua RT",
       hint:"Tokohnya dibangun dari balok dan bergerak dalam pose yang ditahan, dengan benda rumah tangga sebagai pemandangan."},
     {slug:"neon-tubes",name:"Neon Tubes",cat:"Cahaya & layar",video:true,
       d:"Papan neon dari tabung kaca di jalan malam yang basah, menyala dengan kedip dan memantul di setiap genangan. Tokohnya berpindah dari papan ke papan.",
-      uses:"Pembukaan toko, video musik city-pop, identitas festival malam",topic:"kedai kopi keluargaku yang buka sampai tengah malam",
+      uses:"Pengumuman sekolah, pembukaan acara, penutup semester",topic:"libur semester kelas 6 SDN Sapuro 05: libur tinggal berapa hari lagi",
       hint:"Cahaya dari papan jadi satu-satunya sumber terang. Tokoh maskotnya satu tabung neon per pose yang berganti, bukan bergerak mulus."},
     {slug:"watercolor",name:"Watercolor Brush",cat:"Seni & cetak",
       d:"Lukisan cat air yang bergerak. Demo repo mengikuti hujan dari gurun merah Australia sampai pantai hijau dalam satu perjalanan lukisan tanpa putus.",
-      uses:"Dokumenter alam, perjalanan, penjelasan sains",topic:"perjalanan air dari gunung sampai ke laut",
+      uses:"Sains alam, perjalanan, penjelasan IPAS",topic:"perjalanan udara dari hidung sampai ke paru-paru: tarik dan embuskan",
       hint:"Buat seperti satu perjalanan panjang yang dilukis berkesinambungan, tanpa potongan kasar antar adegan."},
     {slug:"risograph",name:"Risograph Print",cat:"Seni & cetak",
       d:"Cetakan riso: tiap adegan menambah satu warna tinta sampai tiga plat bertumpuk sedikit meleset, seperti zine cetak.",
-      uses:"Brand indie, zine, gaya hidup",topic:"satu hari Minggu keliling kotaku naik sepeda",
+      uses:"Poster kelas, jurnal kegiatan, zine siswa",topic:"satu hari belajar di kelas 6A SDN Sapuro 05 dari pagi sampai pulang",
       hint:"Setiap perhentian menambah satu lapis tinta, dan di akhir semua plat saling menimpa dengan sedikit pergeseran."},
     {slug:"swiss-motion",name:"Swiss Motion Graphics",cat:"Seni & cetak",
       d:"Poster yang menata dirinya sendiri mengikuti aturan desain Swiss: grid datar, satu warna sinyal, setiap gerak jatuh tepat di ketukan musik.",
-      uses:"Identitas brand, acara, pendidikan desain",topic:"lima aturan desain poster untuk acara komunitasku",
+      uses:"Poster tata tertib, pengumuman, infografis sekolah",topic:"norma, hak, dan kewajiban siswa di sekolah",
       hint:"Tipografi besar, grid yang tegas, satu warna sinyal, dan semua gerakan mengikuti ketukan musik."},
     {slug:"ukiyoe",name:"Ukiyo-e",cat:"Seni & cetak",
       d:"Setiap adegan seperti cetakan balok kayu Jepang. Demo repo: seorang pengelana berjalan menuju gunung, dengan gelombang besar di puncak cerita.",
-      uses:"Perjalanan, budaya Jepang, puisi",topic:"perjalananku mendaki gunung pertama",
+      uses:"Sejarah, budaya, puisi",topic:"Bung Hatta: perjalanan dari Bukittinggi sampai wajahnya di uang kertas seratus ribu",
       hint:"Garis tegas dan warna datar seperti cetakan kayu, dengan satu adegan klimaks yang dramatis."},
     {slug:"paper-popup",name:"Paper Pop-up Book",cat:"3D & miniatur",
       d:"Buku pop-up terbuka di atas meja dan tokoh kecil berpetualang di dunia kertas, lalu melompat keluar ke dunia kita.",
-      uses:"Buku anak, trailer game, film cerita",topic:"petualangan seekor kucing kecil mencari rumah",
+      uses:"Cerita anak, dongeng, pengantar bab",topic:"Kiko si kucing dan surat penuh kuman: Our Hygiene Habits (Bahasa Inggris)",
       hint:"Setiap adegan berdiri dan terlipat seperti halaman pop-up, dan di akhir tokohnya melompat keluar dari buku."},
     {slug:"lowpoly-island",name:"Low-poly Isometric Island",cat:"3D & miniatur",
       d:"Pulau dan desanya tumbuh petak demi petak dari laut kosong, tiap petak berbunyi satu nada, sampai jadi malam berbintang.",
-      uses:"Trailer game, world building, konten santai",topic:"cara komunitasku tumbuh dari satu orang jadi satu desa",
+      uses:"Ekosistem, kerja sama, simulasi sederhana",topic:"bagaimana sebuah kampung tumbuh dan warganya bergotong royong menyelesaikan masalah",
       hint:"Dunia isometrik low-poly yang dibangun petak demi petak, dengan setiap petak yang muncul berbunyi sebagai satu nada."},
     {slug:"glass-product",name:"Glass Product Render",cat:"3D & miniatur",
       d:"Unboxing dan close-up produk kaca fiktif dengan sapuan lampu strip dan caustic, seperti iklan peluncuran produk.",
-      uses:"Peluncuran produk, teknologi konsumen, kecantikan",topic:"produk botol minum buatanku (nama fiktif)",
-      hint:"Close-up bersih dengan sapuan cahaya, pantulan kaca, dan caustic; produknya cukup versi fiktif yang kamu karang sendiri."},
+      uses:"Pengenalan benda sains, praktikum, penjelasan alat",topic:"tetesan air dan siklus air di dalam botol kaca",
+      hint:"Close-up bersih dengan sapuan cahaya, pantulan kaca, dan caustic; objek pelajarannya tampil seperti produk premium."},
     {slug:"tilt-shift",name:"Tilt-Shift Miniature",cat:"3D & miniatur",
       d:"Kota yang terlihat seperti maket: lalu lintas jam sibuk, kereta, dan orang-orang mini dengan efek tilt-shift.",
-      uses:"Promosi kota, properti, transportasi",topic:"jam sibuk pagi di kotaku",
+      uses:"Kegiatan lingkungan, pengenalan wilayah, peta",topic:"suasana pagi di Kota Pekalongan: jalan menuju sekolah",
       hint:"Fokus sempit khas tilt-shift sehingga kota tampak seperti diorama mainan."},
     {slug:"ascii-crt",name:"CRT ASCII Terminal",cat:"Cahaya & layar",
       d:"Layar terminal CRT berwarna amber. Demo repo: AI di pangkalan bulan terbangun setelah 40 tahun dan membalas sinyal dari Bumi dengan menggambar kata \"home\" dari karakter.",
-      uses:"Alat developer, sci-fi, brand teknologi",topic:"cerita server kecilku yang akhirnya hidup lagi",
+      uses:"Pengenalan coding, teknologi, sci-fi",topic:"komputer sekolah yang menyala lagi dan membantu siswa berlatih soal TKA Matematika",
       hint:"Semua gambar dan teks muncul sebagai karakter di layar CRT, seolah diketik langsung ke terminal."},
     {slug:"dark-keynote",name:"Dark Tech Keynote",cat:"Cahaya & layar",
       d:"Film peluncuran produk bergaya keynote gelap. Demo repo: kursor tunggal yang membereskan ratusan jendela aplikasi.",
-      uses:"Peluncuran produk, SaaS, keynote",topic:"aplikasi pencatat buatanku (nama fiktif)",
-      hint:"Latar gelap, tipografi besar, gerakan halus, dan satu ide produk yang diperjelas lewat satu demonstrasi."},
+      uses:"Presentasi guru, paparan hasil proyek, pembuka materi",topic:"peluncuran media pembelajaran interaktif (MPI) Jejak Sang Pahlawan",
+      hint:"Latar gelap, tipografi besar, gerakan halus, dan satu ide utama pelajaran yang diperjelas lewat satu demonstrasi."},
     {slug:"iso-infographic",name:"Isometric Infographic",cat:"Diagram & papan",
-      d:"Satu dunia isometrik yang menjelaskan sebuah proses dari awal sampai akhir. Demo repo: perjalanan kopi dari kebun ke tanganmu.",
-      uses:"Penjelasan proses, rantai pasok, laporan tahunan",topic:"perjalanan sebungkus kopi dari kebun sampai ke rumahku",
+      d:"Satu dunia isometrik yang menjelaskan sebuah proses dari awal sampai akhir. Demo repo: perjalanan kopi dari kebun ke tangan kita.",
+      uses:"Penjelasan proses, rantai pasok, IPAS",topic:"proses pembuatan Batik Pekalongan dari kain putih sampai siap dipakai",
       hint:"Tahapan prosesnya berlabel dan muncul berurutan di satu dunia isometrik yang sama."},
     {slug:"blueprint",name:"Blueprint",cat:"Diagram & papan",
       d:"Cetak biru insinyur yang tergambar, meledak menjadi bagian-bagian, lalu terakit lagi. Demo repo: mesin penangkap awan yang akhirnya menurunkan hujan.",
-      uses:"Rekayasa, peluncuran perangkat keras, penjelasan teknologi",topic:"cara kerja alat buatanku (misalnya penyaring air)",
+      uses:"Sains, teknologi, rekayasa sederhana",topic:"cara kerja sistem pernapasan manusia: paru-paru dan alveolus",
       hint:"Garis putih di atas biru, bagian-bagian berlabel, dengan momen komponen terpisah lalu menyatu."},
     {slug:"whiteboard",name:"Whiteboard Explainer",cat:"Diagram & papan",
-      d:"Penjelasan di papan tulis putih, ditulis dan digambar langkah demi langkah. Demo repo: bagaimana ponsel tahu lokasimu lewat GPS, jam atom, dan relativitas.",
-      uses:"Penjelasan, kursus online, sains",topic:"bagaimana cara kerja [sesuatu yang sering ditanyakan orang]",
+      d:"Penjelasan di papan tulis putih, ditulis dan digambar langkah demi langkah. Demo repo: bagaimana ponsel tahu lokasi kita lewat GPS, jam atom, dan relativitas.",
+      uses:"Penjelasan materi, bimbingan belajar, sains",topic:"politik etis (politik balas budi) dan Trias van Deventer: irigasi, edukasi, emigrasi",
       hint:"Pertanyaan di awal, lalu dijawab pelan-pelan dengan gambar sederhana di papan."},
     {slug:"chalkboard",name:"Chalkboard",cat:"Diagram & papan",
       d:"Kapur menulis klaim populer di papan hitam, menghapusnya, lalu menelusuri asal-usul yang sebenarnya.",
-      uses:"Asal kata, membongkar mitos, pelajaran",topic:"asal-usul sebuah kata yang sering salah diartikan",
+      uses:"Asal kata, meluruskan miskonsepsi, pelajaran",topic:"salah kaprah budaya dan tradisi: apa bedanya, lalu diluruskan",
       hint:"Tulisan kapur yang muncul, dicoret, dihapus, dan diganti dengan versi yang benar."}
   ];
+  var TRIED=[];
   var CATS=["Semua","Seni & cetak","Game","3D & miniatur","Cahaya & layar","Diagram & papan"];
   var EXTRAS=[
-    {t:"Ganti style tanpa mengulang dari nol",d:"Sudah punya naskah dan suara tapi ingin tampilan lain.",p:"Pakai naskah dan suara yang sama, tapi ganti gayanya ke [Watercolor Brush]. Tunjukkan storyboard barunya dulu dan tunggu persetujuanku."},
-    {t:"Suara dan musik pilihanku sendiri",d:"Pakai rekamanmu atau lagu yang kamu punya hak pakainya.",p:"Aku punya rekaman suara di [path/ke/rekaman.mp3] dan musik di [path/ke/musik.mp3]. Pakai keduanya, jangan buat TTS atau musik baru. Sesuaikan ritme animasi ke musiknya."},
-    {t:"Minta ringkasan rencana sebelum dikerjakan",d:"Untuk memastikan arahnya benar sebelum memakai banyak token.",p:"Sebelum mulai menggambar, tulis TREATMENT.md dengan tiga kemungkinan struktur cerita dan pilihanmu. Tunjukkan ke aku dan tunggu persetujuanku."},
-    {t:"Bikin style milikku sendiri",d:"Fitur bawaan repo: ubah style yang ada, atau mulai dari halaman kosong, lalu simpan.",p:"Aku mau mengubah style [Swiss Motion Graphics] jadi versiku sendiri dengan warna brand [#1F5BFF], font [Space Grotesk], dan logo [nama-file-logo.png]. Tanyakan satu per satu apa yang perlu kamu tahu, lalu simpan sebagai style milikku."}
+    {t:"Ganti style tanpa mengulang dari nol",d:"Sudah punya naskah dan suara tapi ingin tampilan lain.",p:"Pakai naskah dan suara yang sama, tapi ganti gayanya ke [Watercolor Brush]. Tunjukkan storyboard barunya dulu dan tunggu persetujuan saya."},
+    {t:"Suara dan musik pilihan sendiri",d:"Pakai rekaman sendiri atau lagu yang kita punya hak pakainya.",p:"Saya punya rekaman suara di [path/ke/rekaman.mp3] dan musik di [path/ke/musik.mp3]. Pakai keduanya, jangan buat TTS atau musik baru. Sesuaikan ritme animasi ke musiknya."},
+    {t:"Minta ringkasan rencana sebelum dikerjakan",d:"Untuk memastikan arahnya benar sebelum memakai banyak token.",p:"Sebelum mulai menggambar, tulis TREATMENT.md dengan tiga kemungkinan struktur cerita dan pilihanmu. Tunjukkan ke saya dan tunggu persetujuan saya."},
+    {t:"Bikin style sendiri",d:"Fitur bawaan repo: ubah style yang ada, atau mulai dari halaman kosong, lalu simpan.",p:"Saya mau mengubah style [Swiss Motion Graphics] jadi versi saya sendiri dengan warna sekolah [#9A5B13], font [Space Grotesk], dan logo [nama-file-logo.png]. Tanyakan satu per satu apa yang perlu kamu tahu, lalu simpan sebagai style milik saya."}
   ];
   var $=function(id){return document.getElementById(id)};
   var toast=$("toast"),tt;
@@ -395,15 +400,16 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
   function buildPrompt(s){
     var dur=($("dur").value||"40"),ratio=$("ratio").value,nar=$("nar").value,topic=$("topic").value.trim();
     var topik=topic?topic:"["+s.topic+"]";
+    var wm=($("wm").value||"").trim(),wmText=wm?" Pasang watermark teks polos \""+wm+"\" kecil di sudut video.":"";
     var voice=nar==="none"?"Tanpa narasi, hanya musik dan teks di layar.":"Narator: "+nar+", Bahasa Indonesia, dengan subtitle.";
-    return "Pakai skill lemo-opuscar. Buat film "+dur+" detik, "+ratio+", gaya "+s.name+" (folder "+s.slug+") tentang "+topik+".\n\n"+s.hint+"\n\n"+voice+" Tampilkan storyboard dulu dan tunggu persetujuanku. Setelah suaranya jadi, berhenti supaya aku bisa mendengarkannya sebelum kamu render.";
+    return "Pakai skill lemo-opuscar. Buat film "+dur+" detik, "+ratio+", gaya "+s.name+" (folder "+s.slug+") tentang "+topik+".\n\n"+s.hint+"\n\n"+voice+" Tampilkan storyboard dulu dan tunggu persetujuan saya. Setelah suaranya jadi, berhenti supaya saya bisa mendengarkannya sebelum kamu render."+wmText;
   }
 
   var cardsEl=$("cards"),chipsEl=$("chips"),current="Semua";
   var promptEls=[];
   STYLES.forEach(function(s){
     var a=document.createElement("article");a.className="obj stack style";a.setAttribute("data-cat",s.cat);
-    a.innerHTML='<header><h3>'+esc(s.name)+'</h3><span class="cat">'+esc(s.cat)+'</span>'+(s.video?'<span class="badge">Ada di video</span>':'')+'</header>'
+    a.innerHTML='<header><h3>'+esc(s.name)+'</h3><span class="cat">'+esc(s.cat)+'</span>'+(TRIED.indexOf(s.slug)>-1?'<span class="badge">✓ Sudah saya coba</span>':'')+'</header>'
       +'<p class="d">'+esc(s.d)+'</p><p class="uses">Cocok untuk: '+esc(s.uses)+'</p>'
       +'<div class="prompt"></div>'
       +'<div class="row"><a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/'+s.slug+'" target="_blank" rel="noopener">Aturan style di GitHub →</a><button class="copy" type="button">Salin prompt</button></div>';
@@ -412,8 +418,9 @@ footer{margin-top:64px;padding-top:22px;border-top:2.5px solid var(--edge);color
     cardsEl.appendChild(a);promptEls.push({s:s,box:box,el:a});
   });
   function render(){promptEls.forEach(function(x){x.box.innerHTML=marked(buildPrompt(x.s))})}
-  ["topic","dur","ratio","nar"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+  ["topic","dur","ratio","nar","wm"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
   render();
+  if(TRIED.length){var tn=$("tried-note");if(tn)tn.textContent="Style bertanda ✓ sudah saya coba sendiri. ";}
 
   CATS.forEach(function(c){
     var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c==="Semua"?"true":"false");
